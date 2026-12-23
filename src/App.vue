@@ -7,4 +7,7 @@ import Navbar from './components/Navbar.vue'
   <main class="container">
     <router-view />
   </main>
+  <footer class="site-footer">
+    Mini Blog · Dibuat dengan Go &amp; Vue 3
+  </footer>
 </template>

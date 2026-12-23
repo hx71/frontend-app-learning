@@ -33,14 +33,18 @@ async function handleSubmit() {
 
 <template>
   <section class="card auth-card">
-    <h1 style="margin-top: 0">Register</h1>
+    <div class="auth-header">
+      <span class="brand-mark" style="width: 40px; height: 40px; font-size: 1.05rem">M</span>
+      <h1>Buat akun baru</h1>
+      <p>Bergabung dan bagikan tulisan pertamamu di Mini Blog.</p>
+    </div>
 
     <div v-if="error" class="alert-error">{{ error }}</div>
 
     <form @submit.prevent="handleSubmit">
       <div class="form-group">
-        <label for="name">Nama</label>
-        <input id="name" v-model="name" type="text" required minlength="2" placeholder="Nama lengkap" />
+        <label for="name">Nama Lengkap</label>
+        <input id="name" v-model="name" type="text" required minlength="2" placeholder="Nama lengkapmu" />
       </div>
 
       <div class="form-group">
@@ -53,13 +57,14 @@ async function handleSubmit() {
         <input id="password" v-model="password" type="password" required minlength="6" placeholder="Minimal 6 karakter" />
       </div>
 
-      <button type="submit" class="btn btn-primary" style="width: 100%" :disabled="loading">
+      <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.7rem" :disabled="loading">
         {{ loading ? 'Memproses...' : 'Daftar' }}
       </button>
     </form>
 
-    <p class="muted" style="margin-top: 1rem; font-size: 0.9rem">
-      Sudah punya akun? <router-link to="/login" style="color: var(--primary)">Login di sini</router-link>
+    <p class="muted" style="margin: 1.25rem 0 0; text-align: center; font-size: 0.88rem">
+      Sudah punya akun?
+      <router-link to="/login" style="color: var(--primary); font-weight: 600">Masuk di sini</router-link>
     </p>
   </section>
 </template>

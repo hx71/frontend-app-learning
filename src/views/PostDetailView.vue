@@ -51,25 +51,51 @@ function formatDate(dateStr) {
   })
 }
 
+function readingTime(text) {
+  if (!text) return '1 mnt baca'
+  const words = text.trim().split(/\s+/).length
+  const mins = Math.max(1, Math.ceil(words / 200))
+  return `${mins} mnt baca`
+}
+
+function getInitial(name) {
+  return (name || 'A').trim().charAt(0).toUpperCase()
+}
+
 onMounted(loadPost)
 </script>
 
 <template>
-  <section>
-    <p><router-link to="/" class="muted">← Kembali ke Beranda</router-link></p>
+  <section class="article-wrap">
+    <router-link to="/" class="back-link">← Kembali ke Beranda</router-link>
 
     <div v-if="error" class="alert-error">{{ error }}</div>
-    <p v-else-if="loading" class="muted">Memuat detail artikel...</p>
+
+    <div v-else-if="loading" class="skeleton-card">
+      <div class="skeleton-line title"></div>
+      <div class="skeleton-line short"></div>
+      <div class="skeleton-line" style="margin-top: 1.5rem"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line" style="width: 70%"></div>
+    </div>
 
     <article v-else-if="post" class="card">
-      <h1 style="margin-top: 0">{{ post.title }}</h1>
-      <div class="post-meta">
-        Oleh <strong>{{ post.author?.name || 'Anonim' }}</strong> · {{ formatDate(post.created_at) }}
+      <h1 class="article-title">{{ post.title }}</h1>
+
+      <div class="post-meta" style="margin-bottom: 0">
+        <span class="avatar avatar-lg">{{ getInitial(post.author?.name) }}</span>
+        <div>
+          <div><strong>{{ post.author?.name || 'Anonim' }}</strong></div>
+          <div style="font-size: 0.82rem; color: var(--muted)">
+            {{ formatDate(post.created_at) }} · {{ readingTime(post.content) }}
+          </div>
+        </div>
       </div>
-      <p class="post-excerpt">{{ post.content }}</p>
+
+      <div class="article-body">{{ post.content }}</div>
 
       <div v-if="isOwner" class="actions">
-        <router-link :to="`/posts/${post.id}/edit`" class="btn btn-outline">Edit</router-link>
+        <router-link :to="`/posts/${post.id}/edit`" class="btn btn-outline">Edit Artikel</router-link>
         <button type="button" class="btn btn-danger" :disabled="deleting" @click="handleDelete">
           {{ deleting ? 'Menghapus...' : 'Hapus' }}
         </button>
